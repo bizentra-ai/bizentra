@@ -1,11 +1,11 @@
 import React,{useState} from 'react';
 import {Button,TextField,Alert,MenuItem} from '@mui/material';
-import {useNavigate,useSearchParams} from 'react-router-dom';
+import {useLocation,useNavigate,useSearchParams} from 'react-router-dom';
 import {save} from '../services/api';
 import {useAuth} from '../context/Auth';
 import {ArrowForward,CheckCircleOutline,HubOutlined} from '@mui/icons-material';
 export default function AuthPage(){
- const [params]=useSearchParams(),[mode,setMode]=useState(params.has('token')?'join':'login'),[busy,setBusy]=useState(false),[error,setError]=useState(''),[info,setInfo]=useState(''),[email,setEmail]=useState('');const {signIn}=useAuth();const navigate=useNavigate();
+ const [params]=useSearchParams(),location=useLocation(),initialMode=params.has('token')?'join':location.pathname==='/signup'?'register':'login';const [mode,setMode]=useState(initialMode),[busy,setBusy]=useState(false),[error,setError]=useState(''),[info,setInfo]=useState(''),[email,setEmail]=useState('');const {signIn}=useAuth();const navigate=useNavigate();
  const change=next=>{setMode(next);setError('');setInfo('');};
  async function submit(e){e.preventDefault();setBusy(true);setError('');const data=Object.fromEntries(new FormData(e.currentTarget));try{
    if(mode==='join'){data.token=params.get('token');const result=await save('/auth/accept-invitation',data);await signIn(result.access_token);navigate('/dashboard');}
