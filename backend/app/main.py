@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from .config import FRONTEND_URL
+from .config import FRONTEND_URLS
 from .auth import router as auth
 from .records import router as records
 from .workspace import router as workspace
@@ -27,7 +27,7 @@ async def lifespan(app):
         except asyncio.CancelledError:pass
 
 app=FastAPI(title='BusinessOS API', version='0.2.0',lifespan=lifespan)
-app.add_middleware(CORSMiddleware,allow_origins=[FRONTEND_URL],allow_credentials=False,allow_methods=['GET','POST','PUT','DELETE'],allow_headers=['Authorization','Content-Type'])
+app.add_middleware(CORSMiddleware,allow_origins=FRONTEND_URLS,allow_credentials=False,allow_methods=['GET','POST','PUT','DELETE'],allow_headers=['Authorization','Content-Type'])
 app.include_router(auth)
 app.include_router(records)
 app.include_router(workspace)
