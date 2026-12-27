@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --configLoader runner",
     "build": "vite build --configLoader runner",
-    "preview": "vite preview --host 127.0.0.1 --port 5173 --strictPort --configLoader runner"
+    "preview": "vite preview --host 127.0.0.1 --port 5173 --strictPort --configLoader runner",
+    "start": "node start.mjs"
   },
   "dependencies": {
     "react": "19.1.1",
